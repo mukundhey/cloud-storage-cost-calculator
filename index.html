@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Storage Cost Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Cloud Storage Cost Calculator</h1>
+        <p class="subtitle">Compare monthly object storage costs across major cloud providers</p>
+
+        <div class="input-group">
+            <label for="storage">Storage Amount (GB):</label>
+            <input type="number" id="storage" value="100" min="1">
+        </div>
+
+        <div class="input-group">
+            <label for="tier">Storage Access Tier:</label>
+            <select id="tier">
+                <option value="standard">Standard (Frequent Access)</option>
+                <option value="infrequent">Infrequent Access (Cool / IA)</option>
+                <option value="archive">Archive (Cold / Glacier)</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="transfer">Outbound Data Transfer / Egress (GB):</label>
+            <input type="number" id="transfer" value="10" min="0">
+        </div>
+
+        <button onclick="calculateCosts()">Compare Cloud Costs</button>
+
+        <div id="results" class="results-grid">
+            <div class="card">
+                <h3>AWS S3</h3>
+                <p class="price" id="aws-price">$0.00</p>
+                <span class="details" id="aws-details">Storage + Egress</span>
+            </div>
+            <div class="card">
+                <h3>Google Cloud Storage</h3>
+                <p class="price" id="gcp-price">$0.00</p>
+                <span class="details" id="gcp-details">Storage + Egress</span>
+            </div>
+            <div class="card">
+                <h3>Microsoft Azure Blob</h3>
+                <p class="price" id="azure-price">$0.00</p>
+                <span class="details" id="azure-details">Storage + Egress</span>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
